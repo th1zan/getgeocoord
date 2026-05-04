@@ -1,0 +1,20 @@
+[project]
+name = "geocoord"
+version = "0.1.0"
+description = "POC géocodage adresses suisses — Streamlit + SQLite + Docker"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["app"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["geocoder", "db"]

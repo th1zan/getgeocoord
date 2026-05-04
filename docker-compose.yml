@@ -1,0 +1,11 @@
+services:
+  geocoord:
+    build: .
+    container_name: geocoord
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/data
+    environment:
+      - DB_PATH=/data/geocoord.db
+    restart: unless-stopped

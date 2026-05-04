@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Base de données locale
+data/
+
+# Rapports de code review
+LOGS/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Divers
+.DS_Store
+*.db
