@@ -3,8 +3,6 @@ tests/test_db.py
 Tests unitaires pour db.py — utilise une DB SQLite en mémoire.
 """
 
-import os
-import sys
 
 import pytest
 
@@ -15,7 +13,6 @@ def tmp_db(tmp_path, monkeypatch):
     db_file = str(tmp_path / "test.db")
     monkeypatch.setenv("DB_PATH", db_file)
     # Recharge le module db avec la nouvelle variable d'environnement
-    import importlib
     import db as db_module
     db_module.DB_PATH = db_file
     db_module.init_db()
@@ -50,14 +47,16 @@ class TestInitDb:
 class TestUpsertLocation:
     def test_insert_returns_id(self, tmp_db):
         loc_id = tmp_db.upsert_location(
-            "Bahnhofstrasse 1 Zürich", "detail", 2_683_471, 1_247_502, 8.539866, 47.376887
+            "Bahnhofstrasse 1 Zürich", "detail",
+            2_683_471, 1_247_502, 8.539866, 47.376887
         )
         assert isinstance(loc_id, int)
         assert loc_id > 0
 
     def test_insert_persists(self, tmp_db):
         tmp_db.upsert_location(
-            "Bahnhofstrasse 1 Zürich", "detail", 2_683_471, 1_247_502, 8.539866, 47.376887
+            "Bahnhofstrasse 1 Zürich", "detail",
+            2_683_471, 1_247_502, 8.539866, 47.376887
         )
         locs = tmp_db.get_all_locations()
         assert len(locs) == 1

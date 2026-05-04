@@ -7,7 +7,7 @@ Une seule entrée par adresse (label) : INSERT ou REPLACE.
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DB_PATH = str(Path(os.environ.get("DB_PATH", "/data/geocoord.db")).resolve())
@@ -61,9 +61,10 @@ def upsert_location(
 
     Retourne l'id de la ligne insérée/mise à jour.
     """
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     sql = """
-        INSERT INTO locations (label, detail, x_lv95, y_lv95, lon, lat, created_at, updated_at)
+        INSERT INTO locations
+            (label, detail, x_lv95, y_lv95, lon, lat, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(label) DO UPDATE SET
             detail     = excluded.detail,
@@ -114,7 +115,7 @@ def update_coordinates(
 
     Retourne True si une ligne a été modifiée, False sinon.
     """
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     with _conn() as con:
         cur = con.execute(
             """

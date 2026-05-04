@@ -5,6 +5,7 @@ Référence : https://docs.geo.admin.ch/access-data/search.html
 """
 
 import re
+
 import requests
 
 API_URL = "https://api3.geo.admin.ch/rest/services/ech/SearchServer"

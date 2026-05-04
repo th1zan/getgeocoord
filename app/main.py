@@ -187,7 +187,8 @@ else:
     st.divider()
     st.header("3. Modifier les coordonnées d'une adresse")
     st.caption(
-        "Sélectionnez une adresse puis cliquez sur la carte pour repositionner le point."
+        "Sélectionnez une adresse puis cliquez sur la carte"
+        " pour repositionner le point."
     )
 
     loc_options = {f"[{loc['id']}] {loc['label']}": loc["id"] for loc in locations}
@@ -199,8 +200,9 @@ else:
     selected_loc = next(loc for loc in locations if loc["id"] == selected_loc_id)
 
     # Carte interactive (clic activé)
+    lv95_str = format_lv95(selected_loc["x_lv95"], selected_loc["y_lv95"])
     st.write(
-        f"Position actuelle : **{format_lv95(selected_loc['x_lv95'], selected_loc['y_lv95'])}**"
+        f"Position actuelle : **{lv95_str}**"
         f" | WGS84 : {selected_loc['lat']:.6f}, {selected_loc['lon']:.6f}"
     )
 

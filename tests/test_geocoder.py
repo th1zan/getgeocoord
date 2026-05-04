@@ -3,16 +3,16 @@ tests/test_geocoder.py
 Tests unitaires pour geocoder.py.
 """
 
-import pytest
 from unittest.mock import MagicMock, patch
+
+import pytest
 
 from geocoder import (
     _strip_html,
-    search_address,
     lv95_to_wgs84_approx,
+    search_address,
     wgs84_to_lv95_approx,
 )
-
 
 # ---------------------------------------------------------------------------
 # _strip_html
@@ -23,7 +23,9 @@ class TestStripHtml:
         assert _strip_html("<b>Zürich</b>") == "Zürich"
 
     def test_removes_italic_tag(self):
-        assert _strip_html("<i>Populated Place</i> <b>Wabern</b>") == "Populated Place Wabern"
+        assert _strip_html(
+            "<i>Populated Place</i> <b>Wabern</b>"
+        ) == "Populated Place Wabern"
 
     def test_plain_text_unchanged(self):
         assert _strip_html("Bahnhofstrasse 1") == "Bahnhofstrasse 1"
@@ -125,7 +127,9 @@ class TestSearchAddress:
             result = search_address("Bahnhofstrasse 1 Zürich")
         assert len(result) == 1
         item = result[0]
-        for key in ("label", "detail", "x_lv95", "y_lv95", "lat", "lon", "origin", "weight"):
+        for key in (
+            "label", "detail", "x_lv95", "y_lv95", "lat", "lon", "origin", "weight"
+        ):
             assert key in item, f"Clé manquante : {key}"
 
     def test_label_has_no_html(self):
